@@ -32,4 +32,4 @@ Override scene text via env vars: `SCENE_ONE_TEXT`, `SCENE_TWO_TEXT`, `SCENE_THR
 
 - Total composition duration accounts for the two 15-frame transition overlaps. If you change scene length or transition duration, also update the registration in `src/index.tsx` (or import `TRANSITIONS_DEMO_DURATION_IN_FRAMES`).
 - Each `Scene` uses `AbsoluteFill` with a Tailwind-classed flex layout; the gradient backgrounds come from `src/theme/colors.ts`.
-- See `.claude/skills/remotion/rules/transitions.md` for the full transitions API.
+- See `.claude/skills/remotion/remotion-markup/transitions.md` for the full transitions API.

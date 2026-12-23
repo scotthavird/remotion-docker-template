@@ -7,7 +7,7 @@ alwaysApply: true
 Dockerized Remotion starter with three compositions, vendored Claude Code skills from `remotion-dev/skills`, Tailwind v4, and an alternative AWS Lambda deploy path.
 
 ## Core Files
-- [package.json](mdc:package.json) — pinned to Remotion 4.0.459 across all `@remotion/*` packages
+- [package.json](mdc:package.json) — pins `remotion` and all `@remotion/*` packages to one exact version
 - [Dockerfile](mdc:Dockerfile) — `node:22-bookworm-slim` + Chrome deps; `npx remotion browser ensure`
 - [docker-compose.yml](mdc:docker-compose.yml) — `remotion-dev` (Studio) and `remotion-render` services
 - [render.mjs](mdc:render.mjs) — selects composition via `COMPOSITION_ID`, wires Tailwind via `enableTailwind`
@@ -35,7 +35,7 @@ Dockerized Remotion starter with three compositions, vendored Claude Code skills
 - [src/components/organisms/](mdc:src/components/organisms/) — `HelloWorldComposition`, `TransitionsDemo`, `CaptionsDemo`
 
 ## Claude Code Skills (auto-loaded)
-- `.claude/skills/remotion/` — vendored from [remotion-dev/skills](https://github.com/remotion-dev/skills); 35 reference rules covering transitions, captions, audio, Tailwind, etc.
+- `.claude/skills/remotion/` — vendored from [remotion-dev/skills](https://github.com/remotion-dev/skills) (`remotion-best-practices`); covers transitions, captions, audio, Tailwind, etc.
 - `.claude/skills/remotion-docker-template/SKILL.md` — project-specific guidance (compositions, Docker workflow, Tailwind rules)
 
 Refresh the vendored skill from upstream with: `npm run skills:sync` (runs `scripts/sync-remotion-skills.sh`).

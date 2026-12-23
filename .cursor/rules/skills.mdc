@@ -7,10 +7,9 @@ alwaysApply: true
 This template ships two Claude Code skills, both auto-loaded on `git clone` (no install command).
 
 ## `.claude/skills/remotion/` (vendored)
-Mirrored from [remotion-dev/skills](https://github.com/remotion-dev/skills) `skills/remotion/` subtree. Contains:
-- `SKILL.md` — main "remotion-best-practices" entry
-- `rules/*.md` — 35 reference docs covering transitions, captions, audio, Tailwind, fonts, FFmpeg, light leaks, etc.
-- `rules/assets/` — supporting binary assets
+Mirrored from [remotion-dev/skills](https://github.com/remotion-dev/skills) `skills/remotion-best-practices/` subtree. Contains:
+- `SKILL.md` — main "remotion-best-practices" entry, routes to the topics below
+- `remotion-<topic>/REFERENCE.md` — one folder per topic (markup, captions, render, maps, studio, …) with its reference docs
 
 The vendored upstream commit SHA is recorded in `.claude/skills/remotion/SOURCE.md`.
 
@@ -24,7 +23,7 @@ npm run skills:sync
 ./scripts/sync-remotion-skills.sh
 ```
 
-The script clones `remotion-dev/skills`, replaces `.claude/skills/remotion/` with the latest `skills/remotion/` subtree, and updates `SOURCE.md` with the new SHA.
+The script clones `remotion-dev/skills`, replaces `.claude/skills/remotion/` with the latest `skills/remotion-best-practices/` subtree, and updates `SOURCE.md` with the new SHA.
 
 ## When to consult which skill
 - Remotion API patterns (transitions, captions, audio, FFmpeg, fonts) → `remotion-best-practices` (vendored)

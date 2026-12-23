@@ -39,7 +39,7 @@ export const MyComp: React.FC<MyCompProps> = ({ title = 'Hello' }) => { ... };
 ## Tailwind v4
 `className` is allowed on container elements (see `IntroSection` for the canonical migration). Tailwind is wired via `@remotion/tailwind-v4` in both `remotion.config.ts` (Studio) and `render.mjs` (headless).
 
-**Forbidden Tailwind classes**: `transition-*`, `animate-*`, and any other CSS-time-based animation utility. Remotion renders frame-by-frame; CSS transitions don't apply. Animate via `useCurrentFrame()` + `interpolate()`/`spring()` instead. See `.claude/skills/remotion/rules/tailwind.md`.
+**Forbidden Tailwind classes**: `transition-*`, `animate-*`, and any other CSS-time-based animation utility. Remotion renders frame-by-frame; CSS transitions don't apply. Animate via `useCurrentFrame()` + `interpolate()`/`spring()` instead. See `.claude/skills/remotion/remotion-create/tailwind.md`.
 
 ## Transitions (`@remotion/transitions`)
 ```ts

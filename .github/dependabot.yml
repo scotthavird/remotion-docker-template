@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Remotion requires every package to be on the same exact version, and a
+      # matching zod. If CI rejects the zod here, run: npx remotion upgrade --skip-skills
+      remotion:
+        patterns: [ "remotion", "@remotion/*", "zod" ]
+      react:
+        patterns: [ "react", "react-dom", "@types/react", "@types/react-dom", "@testing-library/react" ]
+      jest:
+        patterns: [ "jest", "jest-environment-jsdom", "ts-jest", "@types/jest" ]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: [ "*" ]

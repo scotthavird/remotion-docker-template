@@ -1,0 +1,113 @@
+name: Test
+
+# Pull requests and pushes test the pinned versions. The weekly run (and a manual
+# run with "newest") first moves to the newest Remotion release and skills, so an
+# upstream change that breaks the template shows up here before a user hits it.
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      newest:
+        description: 'Test against the newest Remotion release (opens an issue on failure)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NEWEST: ${{ github.event_name == 'schedule' || inputs.newest == true }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Move to the newest Remotion
+        if: env.NEWEST == 'true'
+        run: npx remotion upgrade --package-manager npm --skip-skills
+      - name: Sync the newest Remotion skills
+        if: env.NEWEST == 'true'
+        run: npm run skills:sync
+      - name: Check that all Remotion packages share one version
+        run: npx remotion versions
+      - run: npx tsc --noEmit
+      - run: npm test -- --ci
+
+  docker-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        if: env.NEWEST == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Move to the newest Remotion
+        if: env.NEWEST == 'true'
+        run: |
+          npm ci
+          npx remotion upgrade --package-manager npm --skip-skills
+      - run: docker build -t remotion-docker-template:test .
+      - name: Render every composition
+        run: |
+          mkdir -p output
+          chmod 777 output
+          for id in HelloWorld TransitionsDemo CaptionsDemo; do
+            docker run --rm -v "$PWD/output:/usr/src/app/out" -e COMPOSITION_ID="$id" remotion-docker-template:test
+            test -s "output/$id.mp4"
+          done
+          ls -l output
+
+  report:
+    needs: [ test, docker-render ]
+    if: >-
+      !cancelled() && github.repository == 'scotthavird/remotion-docker-template' &&
+      (github.event_name == 'schedule' || inputs.newest == true)
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: The template fails with the newest Remotion release
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TEST_RESULT: ${{ needs.test.result }}
+      DOCKER_RESULT: ${{ needs.docker-render.result }}
+    steps:
+      - name: Open, update or close the tracking issue
+        run: |
+          number=$(gh issue list --state open --limit 200 --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ "$TEST_RESULT" = success ] && [ "$DOCKER_RESULT" = success ]; then
+            if [ -n "$number" ]; then
+              gh issue close "$number" --comment "Passing again: $RUN_URL"
+            fi
+            exit 0
+          fi
+          body="The run against the newest Remotion release ($(npm view remotion version)) failed.
+
+          - Type check and tests: $TEST_RESULT
+          - Docker build and render: $DOCKER_RESULT
+
+          Logs: $RUN_URL"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$TITLE" --body "$body"
+          fi

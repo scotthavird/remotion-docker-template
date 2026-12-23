@@ -17,4 +17,4 @@ Renders one page of TikTok-style captions produced by `createTikTokStyleCaptions
 
 `CaptionPage` is meant to be used inside a `<Sequence>` whose `from`/`durationInFrames` are derived from the page's `startMs`. The parent (`CaptionsDemo` organism) takes care of that math; this molecule just renders.
 
-See `.claude/skills/remotion/rules/display-captions.md` for the full pattern.
+See `.claude/skills/remotion/remotion-captions/display-captions.md` for the full pattern.

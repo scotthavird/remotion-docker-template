@@ -51,7 +51,7 @@ Stylesheet entrypoint: `src/index.css` (single line: `@import 'tailwindcss';`).
 
 **Use `className` on container divs** (see `src/components/molecules/IntroSection/index.tsx` as the reference migration).
 
-**Do NOT use `transition-*` or `animate-*` Tailwind classes** — Remotion renders frame-by-frame and CSS transitions don't apply. Animate via `useCurrentFrame()` + `interpolate()` / `spring()` instead. This is enforced by `.claude/skills/remotion/rules/tailwind.md`.
+**Do NOT use `transition-*` or `animate-*` Tailwind classes** — Remotion renders frame-by-frame and CSS transitions don't apply. Animate via `useCurrentFrame()` + `interpolate()` / `spring()` instead. This is enforced by `.claude/skills/remotion/remotion-create/tailwind.md`.
 
 ## Rendering
 
@@ -77,6 +77,7 @@ COMPOSITION_ID=TransitionsDemo docker compose up remotion-render
 
 GitHub Actions in `.github/workflows/`:
 
+- `test.yml` — type-check, tests, Docker build and render on every PR and push to main; weekly against the newest Remotion, opening an issue on failure
 - `build-and-publish.yml` — pushes Docker image to GHCR on main
 - `render-video.yml` — manual dispatch with `composition_id` (choice) + per-composition input fields
 - `upload-to-releases.yml` — attaches rendered MP4 to a GitHub release
