@@ -36,7 +36,7 @@ describe('ContentSection', () => {
 
   it('positions header correctly', () => {
     const { container } = render(<ContentSection />);
-    const headerContainer = container.querySelector('div > div') as HTMLElement;
+    const headerContainer = container.firstChild?.firstChild as HTMLElement;
     expect(headerContainer).toHaveStyle({
       position: 'absolute',
       top: '60px',
@@ -45,4 +45,4 @@ describe('ContentSection', () => {
       zIndex: '10',
     });
   });
-}); 
+});

@@ -1,4 +1,6 @@
 import { render } from '@testing-library/react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { colors } from '../../../theme/colors';
 import { HelloWorldComposition } from './index';
 
 // Mock Remotion hooks
@@ -46,8 +48,8 @@ describe('HelloWorldComposition', () => {
   });
 
   it('applies hero gradient background', () => {
-    const { container } = render(<HelloWorldComposition />);
-    const mainContainer = container.firstChild as HTMLElement;
-    expect(mainContainer.style.background).toBeTruthy();
+    // jsdom drops linear-gradient() from inline styles, so assert on the server-rendered markup.
+    const rootTag = renderToStaticMarkup(<HelloWorldComposition />).split('>')[0];
+    expect(rootTag).toContain(`background:${colors.gradients.hero}`);
   });
-}); 
+});

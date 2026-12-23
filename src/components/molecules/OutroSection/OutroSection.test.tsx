@@ -1,4 +1,6 @@
 import { render } from '@testing-library/react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { colors } from '../../../theme/colors';
 import { OutroSection } from './index';
 
 // Mock Remotion hooks
@@ -39,8 +41,8 @@ describe('OutroSection', () => {
   });
 
   it('applies gradient background', () => {
-    const { container } = render(<OutroSection />);
-    const mainDiv = container.firstChild as HTMLElement;
-    expect(mainDiv.style.background).toBeTruthy();
+    // jsdom drops linear-gradient() from inline styles, so assert on the server-rendered markup.
+    const rootTag = renderToStaticMarkup(<OutroSection />).split('>')[0];
+    expect(rootTag).toContain(`background:${colors.gradients.primary}`);
   });
-}); 
+});

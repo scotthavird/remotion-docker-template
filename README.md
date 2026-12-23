@@ -1,5 +1,8 @@
 # Remotion Docker Template
 
+[![Last tested with Remotion](https://img.shields.io/github/package-json/dependency-version/scotthavird/remotion-docker-template/remotion?label=last%20tested%20with%20Remotion)](package.json)
+[![Test](https://github.com/scotthavird/remotion-docker-template/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/scotthavird/remotion-docker-template/actions/workflows/test.yml)
+
 Dockerized [Remotion](https://remotion.dev) starter with **Tailwind CSS v4**, **scene transitions**, **TikTok-style captions**, an **embeddable Player**, an **AWS Lambda** alternative deploy path, and **bundled Claude Code skills** so AI coding agents understand Remotion best practices the moment you open the project.
 
 📖 **[Read the developer guide](https://www.scotthavird.com/blog/remotion-docker-template)** for the deeper walkthrough.
@@ -8,7 +11,7 @@ Dockerized [Remotion](https://remotion.dev) starter with **Tailwind CSS v4**, **
 
 Open this repo in Claude Code and the agent automatically picks up two skills:
 
-- **`remotion-best-practices`** — vendored from [remotion-dev/skills](https://github.com/remotion-dev/skills), covers transitions, captions, audio, fonts, FFmpeg, light leaks, and 30+ other reference rules.
+- **`remotion-best-practices`** — vendored from [remotion-dev/skills](https://github.com/remotion-dev/skills), covers markup, transitions, captions, audio, fonts, maps, rendering, and more.
 - **`remotion-docker-template`** — project-specific (composition map, Docker pipeline, Tailwind constraints, Lambda flow).
 
 No install step. Just `git clone` and start prompting. Update vendored skills with `npm run skills:sync`.
@@ -102,11 +105,14 @@ Full IAM + deploy + cleanup guide: [`docs/LAMBDA_DEPLOY.md`](docs/LAMBDA_DEPLOY.
 
 ## GitHub Actions
 
-Three workflows in [`.github/workflows/`](.github/workflows/):
+Four workflows in [`.github/workflows/`](.github/workflows/):
 
 1. **Build & Publish** — pushes Docker image to `ghcr.io/{owner}/{repo}:main` on every push to main
 2. **Render Video** — manual dispatch with a `composition_id` choice (HelloWorld | TransitionsDemo | CaptionsDemo) plus per-composition string inputs
 3. **Upload to Releases** — attaches the rendered MP4 to a tagged GitHub release
+4. **Test** — type-checks, runs the tests, builds the image and renders every composition on each pull request and push to main. Every Monday it does the same against the newest Remotion release and opens an issue if that fails. No API keys needed
+
+[Dependabot](.github/dependabot.yml) opens weekly update pull requests for npm, the Dockerfile and GitHub Actions. All Remotion packages move together, because they must share one exact version. To upgrade by hand: `npx remotion upgrade --skip-skills`.
 
 ### Setup (~2 min)
 
@@ -116,7 +122,7 @@ Three workflows in [`.github/workflows/`](.github/workflows/):
 
 ## Update vendored skills
 
-The `.claude/skills/remotion/` tree is a snapshot of `remotion-dev/skills`. To pull updates:
+The `.claude/skills/remotion/` tree is a snapshot of `skills/remotion-best-practices/` in `remotion-dev/skills`. To pull updates:
 
 ```bash
 npm run skills:sync
@@ -136,7 +142,7 @@ For Cursor users, [`.cursor/rules/`](.cursor/rules/) carries five rule files (pr
 │   ├── remotion/               — vendored from remotion-dev/skills
 │   └── remotion-docker-template/ — project-specific
 ├── .cursor/rules/              — Cursor AI rules
-├── .github/workflows/          — CI: build + render + release
+├── .github/workflows/          — CI: test + build + render + release
 ├── docs/LAMBDA_DEPLOY.md       — Lambda deploy guide
 ├── examples/player/            — standalone Player embed demo
 ├── public/captions/sample.srt  — sample SRT for CaptionsDemo
@@ -165,4 +171,4 @@ Some entities require a Remotion company license — [read the terms](https://gi
 
 This template's own code is MIT.
 
-**Built with [Remotion](https://remotion.dev) 4.0.459**
+**Built with [Remotion](https://remotion.dev)** — the badge at the top shows the version CI last tested on `main`.

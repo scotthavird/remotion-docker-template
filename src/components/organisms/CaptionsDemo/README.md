@@ -27,4 +27,4 @@ Drop your own SRT into `public/captions/<your-file>.srt`, then either:
 
 - Uses `useDelayRender()` to hold the render until the SRT fetch resolves — without this the renderer would skip the captions on first paint.
 - `combineTokensWithinMilliseconds` is set to `1200ms`. Lower for word-by-word; higher for full sentences per page.
-- See `.claude/skills/remotion/rules/import-srt-captions.md` and `display-captions.md` for the canonical patterns.
+- See `.claude/skills/remotion/remotion-captions/import-srt-captions.md` and `display-captions.md` for the canonical patterns.

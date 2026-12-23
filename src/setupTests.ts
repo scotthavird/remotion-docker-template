@@ -1,5 +1,9 @@
 import '@testing-library/jest-dom';
 import React from 'react';
+import { TextEncoder } from 'util';
+
+// react-dom/server needs TextEncoder, which jsdom does not provide.
+(global as any).TextEncoder ??= TextEncoder;
 
 jest.mock('remotion', () => ({
   useCurrentFrame: () => 0,
