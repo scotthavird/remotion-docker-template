@@ -59,6 +59,6 @@
     "tailwindcss": "^4.2.4",
     "ts-jest": "^29.4.0",
     "turbo": "^1.10.0",
-    "typescript": "^5.6.3"
+    "typescript": "^7.1.2"
   }
 }
