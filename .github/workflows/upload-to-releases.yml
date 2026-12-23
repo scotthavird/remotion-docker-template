@@ -16,7 +16,7 @@ jobs:
 
     steps:
     - name: Download artifacts from workflow run
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         pattern: rendered-video-*
         merge-multiple: true
@@ -30,7 +30,7 @@ jobs:
         find ./videos -type f -name "*.mp4" -exec ls -la {} \;
 
     - name: Create Release
-      uses: softprops/action-gh-release@v1
+      uses: softprops/action-gh-release@v3
       with:
         files: ./videos/*.mp4
         tag_name: video-${{ github.event.workflow_run.run_number }}
@@ -49,7 +49,7 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Comment on workflow run
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       with:
         script: |
           const workflowRun = context.payload.workflow_run;
