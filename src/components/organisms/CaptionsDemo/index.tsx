@@ -8,11 +8,11 @@ import {
 } from 'remotion';
 import {
   createTikTokStyleCaptions,
-  parseSrt,
   type Caption,
 } from '@remotion/captions';
 import { colors } from '../../../theme/colors';
 import { CaptionPage } from '../../molecules/CaptionPage';
+import { parseCaptions } from './parseCaptions';
 import { CaptionsDemoProps } from './types';
 
 const SWITCH_CAPTIONS_EVERY_MS = 1200;
@@ -29,8 +29,7 @@ export const CaptionsDemo: React.FC<CaptionsDemoProps> = ({
     try {
       const response = await fetch(staticFile(srtPath));
       const text = await response.text();
-      const { captions: parsed } = parseSrt({ input: text });
-      setCaptions(parsed);
+      setCaptions(parseCaptions(srtPath, text));
       continueRender(handle);
     } catch (e) {
       cancelRender(e);

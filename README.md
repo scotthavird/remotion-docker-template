@@ -22,7 +22,7 @@ No install step. Just `git clone` and start prompting. Update vendored skills wi
 |---|---|---|---|---|
 | `HelloWorld` | 1920×1080 | 8s | Atomic design, frame interpolation, three-section timeline | [MP4](https://github.com/scotthavird/remotion-docker-template/releases/download/demo/HelloWorld.mp4) |
 | `TransitionsDemo` | 1920×1080 | 9s | `@remotion/transitions` (`fade`, `slide`) with `TransitionSeries`, motion blur on the slide | [MP4](https://github.com/scotthavird/remotion-docker-template/releases/download/demo/TransitionsDemo.mp4) |
-| `CaptionsDemo` | 1080×1920 | 10s | `@remotion/captions` SRT parsing + TikTok-style highlighted pages | [MP4](https://github.com/scotthavird/remotion-docker-template/releases/download/demo/CaptionsDemo.mp4) |
+| `CaptionsDemo` | 1080×1920 | 10s | `@remotion/captions` parsing + TikTok-style highlighted pages; `SRT_PATH` accepts an `.srt` or `.vtt` file under `public/captions/` | [MP4](https://github.com/scotthavird/remotion-docker-template/releases/download/demo/CaptionsDemo.mp4) |
 
 The videos are the [latest demo release](https://github.com/scotthavird/remotion-docker-template/releases/tag/demo), which CI renders again on every push to main.
 
@@ -85,8 +85,9 @@ COMPOSITION_ID=TransitionsDemo \
   SCENE_ONE_TEXT='Hello' SCENE_TWO_TEXT='World' SCENE_THREE_TEXT='Ship it' \
   node render.mjs
 
-# CaptionsDemo (drop your own SRT into public/captions/<file>.srt)
+# CaptionsDemo (SRT_PATH accepts an .srt or .vtt file under public/captions/)
 COMPOSITION_ID=CaptionsDemo SRT_PATH=captions/sample.srt node render.mjs
+COMPOSITION_ID=CaptionsDemo SRT_PATH=captions/your-file.vtt node render.mjs
 ```
 
 Output lands in `./out/<CompositionId>.mp4`.
