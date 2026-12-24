@@ -1,15 +1,14 @@
 ---
-description: GitHub Actions patterns — composition_id workflow input, cross-workflow artifact handoff, common troubleshooting
+description: GitHub Actions patterns — composition_id workflow input, demo videos and releases, common troubleshooting
 globs: .github/workflows/*.yml
 ---
 # GitHub Actions Workflow Development
 
 ## Workflow Layout
-Four workflows:
+Three workflows:
 1. **Build & Publish** (`build-and-publish.yml`) — builds and pushes the Docker image to GHCR on main
-2. **Render Video** (`render-video.yml`) — manual dispatch with `composition_id` choice + per-composition string inputs
-3. **Upload to Releases** (`upload-to-releases.yml`) — attaches rendered MP4 to a tagged release
-4. **Test** (`test.yml`) — type-check, tests, Docker build and render on every PR and push to main; weekly against the newest Remotion, opening an issue on failure
+2. **Render Video** (`render-video.yml`) — manual dispatch with `composition_id` choice + per-composition string inputs; attaches the MP4 to its own `video-<run>` release, never marked Latest
+3. **Test** (`test.yml`) — type-check, tests, Docker build, render and video check on every PR and push to main; a push to main updates the `demo` release; weekly against the newest Remotion, opening an issue on failure
 
 ## Render Video inputs
 The workflow's `composition_id` input is a `type: choice` with options `HelloWorld | TransitionsDemo | CaptionsDemo`. Per-composition string inputs (title, subtitle, scene_one_text, srt_path, etc.) are all optional with sensible defaults; only the composition_id is required.
@@ -30,27 +29,15 @@ The workflow's `composition_id` input is a `type: choice` with options `HelloWor
 
 The container reads `COMPOSITION_ID` and ignores irrelevant per-composition env vars.
 
-## Cross-workflow artifact access
-```yaml
-- uses: actions/download-artifact@v4
-  with:
-    pattern: rendered-video-*
-    merge-multiple: true
-    path: ./videos
-    github-token: ${{ secrets.GITHUB_TOKEN }}
-    run-id: ${{ github.event.workflow_run.id }}
-```
-
-The `pattern` form lets the upload-to-releases workflow collect any composition's artifact since the artifact name now includes the composition ID.
+## Demo videos
+`docker-render` in `test.yml` uploads the MP4s as the `demo-videos` artifact, then runs `scripts/check-videos.mjs` in the image, which compares each file with its composition using ffprobe. On a push to main, `publish-demo` replaces the files of the one rolling `demo` release. The README links to those files, so keep the tag and file names.
 
 ## File References
 - [.github/workflows/build-and-publish.yml](mdc:.github/workflows/build-and-publish.yml)
 - [.github/workflows/test.yml](mdc:.github/workflows/test.yml)
 - [.github/workflows/render-video.yml](mdc:.github/workflows/render-video.yml)
-- [.github/workflows/upload-to-releases.yml](mdc:.github/workflows/upload-to-releases.yml)
 
 ## Common Issues
-- **Artifact not found**: ensure both `github-token` and `run-id` are set on `download-artifact@v4`
 - **Permission denied creating release**: workflow needs `permissions: contents: write`
 - **Image not found**: confirm Build & Publish completed on main (look at the Actions tab)
-- **Composition not registered**: if a new composition was added, update the `composition_id` choice options in `render-video.yml`
+- **Composition not registered**: if a new composition was added, update the `composition_id` choice options in `render-video.yml` and the render loop in `test.yml` (the video check fails until it is rendered there)

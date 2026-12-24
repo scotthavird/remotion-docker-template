@@ -77,10 +77,9 @@ COMPOSITION_ID=TransitionsDemo docker compose up remotion-render
 
 GitHub Actions in `.github/workflows/`:
 
-- `test.yml` — type-check, tests, Docker build and render on every PR and push to main; weekly against the newest Remotion, opening an issue on failure
+- `test.yml` — type-check, tests, Docker build, render and video check (`scripts/check-videos.mjs`) on every PR and push to main, with the MP4s as the `demo-videos` artifact; a push to main updates the rolling `demo` release; weekly against the newest Remotion, opening an issue on failure
 - `build-and-publish.yml` — pushes Docker image to GHCR on main
-- `render-video.yml` — manual dispatch with `composition_id` (choice) + per-composition input fields
-- `upload-to-releases.yml` — attaches rendered MP4 to a GitHub release
+- `render-video.yml` — manual dispatch with `composition_id` (choice) + per-composition input fields; attaches the MP4 to its own `video-<run>` release
 
 ## Updating vendored skills
 

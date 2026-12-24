@@ -106,8 +106,10 @@ jobs:
 
     - name: Create release with video
       if: github.event_name == 'workflow_dispatch'
-      uses: softprops/action-gh-release@v1
+      uses: softprops/action-gh-release@v3
       with:
+        # "Latest" stays on the demo release, which test.yml keeps current.
+        make_latest: false
         files: ./output/*.mp4
         tag_name: video-${{ github.run_number }}
         name: "${{ github.event.inputs.composition_id }} #${{ github.run_number }}"
@@ -123,7 +125,5 @@ jobs:
           - scene_two_text: ${{ github.event.inputs.scene_two_text }}
           - scene_three_text: ${{ github.event.inputs.scene_three_text }}
           - srt_path: ${{ github.event.inputs.srt_path }}
-
-          Rendered at: ${{ github.event.head_commit.timestamp }}
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

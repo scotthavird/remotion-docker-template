@@ -26,8 +26,8 @@ Dockerized Remotion starter with three compositions, vendored Claude Code skills
 
 ## GitHub Actions Workflows
 - [.github/workflows/build-and-publish.yml](mdc:.github/workflows/build-and-publish.yml) — push image to GHCR on main
-- [.github/workflows/render-video.yml](mdc:.github/workflows/render-video.yml) — manual dispatch with `composition_id` choice + per-composition inputs
-- [.github/workflows/upload-to-releases.yml](mdc:.github/workflows/upload-to-releases.yml) — attach rendered MP4 to a release
+- [.github/workflows/render-video.yml](mdc:.github/workflows/render-video.yml) — manual dispatch with `composition_id` choice + per-composition inputs; attaches the MP4 to its own release
+- [.github/workflows/test.yml](mdc:.github/workflows/test.yml) — tests, renders and checks every composition; updates the `demo` release on main
 
 ## Component Architecture (Atomic Design)
 - [src/components/atoms/](mdc:src/components/atoms/) — `AnimatedText`, `AnimatedCircle`, `ScrollingPage`
