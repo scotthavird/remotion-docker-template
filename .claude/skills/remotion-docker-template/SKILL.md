@@ -17,7 +17,7 @@ Apply this skill whenever you are editing code in this repository. For deeper Re
 |---|---|---|---|
 | `HelloWorld` | 1920×1080 | 8s (240 frames) | Atomic design pattern, frame interpolation, three-section timeline |
 | `TransitionsDemo` | 1920×1080 | 9s (270 frames) | `@remotion/transitions` (`TransitionSeries` with fade and slide presets; `motionBlur` on the slide only) |
-| `CaptionsDemo` | 1080×1920 | 10s (300 frames) | `@remotion/captions` — `parseSrt` + `createTikTokStyleCaptions` flow |
+| `CaptionsDemo` | 1080×1920 | 10s (300 frames) | `@remotion/captions` — `parseCaptions` (`.srt`, `.vtt` or `.json`) + `createTikTokStyleCaptions` flow |
 
 All compositions are registered in `src/index.tsx` with zod schemas for prop validation in Studio.
 
@@ -72,6 +72,17 @@ COMPOSITION_ID=TransitionsDemo docker compose up remotion-render
 ```
 
 `render.mjs` reads `COMPOSITION_ID` and dispatches to per-composition input props (TITLE/SUBTITLE for HelloWorld, SCENE_ONE_TEXT/etc. for TransitionsDemo, SRT_PATH for CaptionsDemo).
+
+## Captioning a recording
+
+`SRT_PATH` also takes the `Caption[]` JSON that Remotion's local Whisper command writes:
+
+```bash
+npx remotion whisper transcribe my-recording.mp4 --output public/captions/my-recording.json
+COMPOSITION_ID=CaptionsDemo SRT_PATH=captions/my-recording.json node render.mjs
+```
+
+The command needs `@remotion/whisper-webgpu` and `@huggingface/transformers`, which are deliberately not in `package.json`: install them with `npm install --no-save` as shown under "Caption your own recording" in `README.md`. Run it on the host, not in Docker (it needs a GPU). Don't commit models or add these packages to the image.
 
 ## CI
 

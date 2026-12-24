@@ -22,7 +22,7 @@ No install step. Just `git clone` and start prompting. Update vendored skills wi
 |---|---|---|---|---|
 | `HelloWorld` | 1920×1080 | 8s | Atomic design, frame interpolation, three-section timeline | [MP4](https://github.com/scotthavird/remotion-docker-template/releases/download/demo/HelloWorld.mp4) |
 | `TransitionsDemo` | 1920×1080 | 9s | `@remotion/transitions` (`fade`, `slide`) with `TransitionSeries`, motion blur on the slide | [MP4](https://github.com/scotthavird/remotion-docker-template/releases/download/demo/TransitionsDemo.mp4) |
-| `CaptionsDemo` | 1080×1920 | 10s | `@remotion/captions` parsing + TikTok-style highlighted pages; `SRT_PATH` accepts an `.srt` or `.vtt` file under `public/captions/` | [MP4](https://github.com/scotthavird/remotion-docker-template/releases/download/demo/CaptionsDemo.mp4) |
+| `CaptionsDemo` | 1080×1920 | 10s | `@remotion/captions` parsing + TikTok-style highlighted pages; `SRT_PATH` accepts an `.srt`, `.vtt` or `.json` file under `public/captions/` | [MP4](https://github.com/scotthavird/remotion-docker-template/releases/download/demo/CaptionsDemo.mp4) |
 
 The videos are the [latest demo release](https://github.com/scotthavird/remotion-docker-template/releases/tag/demo), which CI renders again on every push to main.
 
@@ -85,12 +85,38 @@ COMPOSITION_ID=TransitionsDemo \
   SCENE_ONE_TEXT='Hello' SCENE_TWO_TEXT='World' SCENE_THREE_TEXT='Ship it' \
   node render.mjs
 
-# CaptionsDemo (SRT_PATH accepts an .srt or .vtt file under public/captions/)
+# CaptionsDemo (SRT_PATH accepts an .srt, .vtt or .json file under public/captions/)
 COMPOSITION_ID=CaptionsDemo SRT_PATH=captions/sample.srt node render.mjs
 COMPOSITION_ID=CaptionsDemo SRT_PATH=captions/your-file.vtt node render.mjs
 ```
 
 Output lands in `./out/<CompositionId>.mp4`.
+
+## Caption your own recording
+
+Remotion can transcribe an audio or video file on your own machine with Whisper, with no API key. Run this on your computer, not in the Docker container: it needs a GPU, and it doesn't run on Linux arm64.
+
+```bash
+# 1. Add the optional Whisper packages (about 350 MB, not saved to package.json)
+npm install
+npm install --no-save --save-exact @remotion/whisper-webgpu@$(node -p "require('remotion/package.json').version") @huggingface/transformers
+
+# 2. Download the English model (586 MB, once)
+npx remotion whisper install small.en
+
+# 3. Transcribe a recording into public/captions/
+npx remotion whisper transcribe path/to/my-recording.mp4 --output public/captions/my-recording.json
+
+# 4. Render CaptionsDemo with the result
+COMPOSITION_ID=CaptionsDemo SRT_PATH=captions/my-recording.json node render.mjs
+```
+
+- **Smaller or larger models:** `npx remotion whisper ls` lists them. Pass your choice to both commands: `whisper install tiny.en`, then `whisper transcribe … --model tiny.en`.
+- **Other languages:** use a multilingual model and name the language, for example `whisper install small`, then `whisper transcribe … --language german`.
+- **Longer recordings:** `CaptionsDemo` is 10 seconds long. Raise its `durationInFrames` in [`src/index.tsx`](src/index.tsx) (30 frames per second) to fit yours.
+- **Where the model lives:** in `node_modules/@huggingface/transformers/.cache/`, which Git and Docker both ignore. `npm install` and `npm ci` remove the optional packages and the model with them; repeat steps 1 and 2 to transcribe again. `npx remotion whisper rmall` deletes the models only.
+
+The render shows the captions on a plain background; it doesn't include the recording's sound or picture.
 
 ## Tailwind
 
