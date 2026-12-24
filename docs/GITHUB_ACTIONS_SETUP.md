@@ -16,7 +16,7 @@ This guide explains how to set up and use the automated Docker image building an
 The workflows automatically request the necessary permissions:
 - `contents: read` - Read repository content
 - `packages: write` - Publish Docker images
-- `actions: read` - Access workflow run data
+- `contents: write` - Create releases with rendered videos
 
 ### 3. Push to Trigger First Build
 
@@ -51,13 +51,12 @@ git push origin main
 
 **Triggers**:
 - Manual workflow dispatch (with customizable parameters)
-- Daily schedule at 2 AM UTC (with default parameters)
 
 **Actions**:
 - Pulls the latest Docker image
 - Runs video rendering with custom parameters
 - Stores video files as GitHub artifacts
-- Creates GitHub releases with video attachments
+- Creates one `video-<run>` release with the video attached, not marked Latest
 
 **Parameters** (for manual runs):
 - `title`: Video title (default: "Hello World")
@@ -65,17 +64,19 @@ git push origin main
 - `content_header`: Content section header (default: "Discover More")
 - `outro_message`: Outro message (default: "Thank You!")
 
-### 3. Upload to Releases
+### 3. Test
 
-**File**: `.github/workflows/upload-to-releases.yml`
+**File**: `.github/workflows/test.yml`
 
 **Triggers**:
-- Automatically runs after successful video rendering
+- Pull requests and pushes to `main`
+- Every Monday, against the newest Remotion release
 
 **Actions**:
-- Downloads video artifacts from the render workflow
-- Creates GitHub releases with video files
-- Adds comments to workflow runs with download links
+- Type-checks, runs the tests and builds the Docker image
+- Renders every composition and uploads the MP4s as the `demo-videos` artifact
+- Checks each video's codec, size and duration against its composition
+- On a push to `main`, replaces the videos in the rolling `demo` release (only in the original repository; edit the `publish-demo` job's `if` to use it in yours)
 
 ## 🎬 Using the Video Rendering Workflow
 
@@ -102,14 +103,6 @@ git push origin main
    - Watch the workflow run in real-time
    - Check logs for any errors
    - Download artifacts when complete
-
-### Automated Rendering
-
-The workflow runs daily at 2 AM UTC with default parameters:
-- Title: "Hello World"
-- Subtitle: "Welcome to Remotion"
-- Content Header: "Discover More"
-- Outro Message: "Thank You!"
 
 ## 📦 Docker Image Management
 
@@ -153,7 +146,7 @@ Test the Docker image locally:
 ### Example Release Structure
 
 ```
-Video Render #123
+HelloWorld #123
 ├── HelloWorld.mp4 (8.2 MB)
 └── Release notes with render details
 ```
@@ -171,16 +164,6 @@ inputs:
     required: false
     default: 'Your Custom Title'
     type: string
-```
-
-### Change Schedule
-
-Edit the cron schedule in `.github/workflows/render-video.yml`:
-
-```yaml
-schedule:
-  # Run every Monday at 9 AM UTC
-  - cron: '0 9 * * 1'
 ```
 
 ### Add More Video Formats

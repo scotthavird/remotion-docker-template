@@ -18,11 +18,13 @@ No install step. Just `git clone` and start prompting. Update vendored skills wi
 
 ## What's included
 
-| Composition | Resolution | Duration | Demonstrates |
-|---|---|---|---|
-| `HelloWorld` | 1920×1080 | 8s | Atomic design, frame interpolation, three-section timeline |
-| `TransitionsDemo` | 1920×1080 | 9s | `@remotion/transitions` (`fade`, `slide`) with `TransitionSeries` |
-| `CaptionsDemo` | 1080×1920 | 10s | `@remotion/captions` SRT parsing + TikTok-style highlighted pages |
+| Composition | Resolution | Duration | Demonstrates | Video |
+|---|---|---|---|---|
+| `HelloWorld` | 1920×1080 | 8s | Atomic design, frame interpolation, three-section timeline | [MP4](https://github.com/scotthavird/remotion-docker-template/releases/download/demo/HelloWorld.mp4) |
+| `TransitionsDemo` | 1920×1080 | 9s | `@remotion/transitions` (`fade`, `slide`) with `TransitionSeries` | [MP4](https://github.com/scotthavird/remotion-docker-template/releases/download/demo/TransitionsDemo.mp4) |
+| `CaptionsDemo` | 1080×1920 | 10s | `@remotion/captions` SRT parsing + TikTok-style highlighted pages | [MP4](https://github.com/scotthavird/remotion-docker-template/releases/download/demo/CaptionsDemo.mp4) |
+
+The videos are the [latest demo release](https://github.com/scotthavird/remotion-docker-template/releases/tag/demo), which CI renders again on every push to main.
 
 Plus:
 - **Tailwind v4** wired via `@remotion/tailwind-v4` (Studio + headless render)
@@ -105,12 +107,11 @@ Full IAM + deploy + cleanup guide: [`docs/LAMBDA_DEPLOY.md`](docs/LAMBDA_DEPLOY.
 
 ## GitHub Actions
 
-Four workflows in [`.github/workflows/`](.github/workflows/):
+Three workflows in [`.github/workflows/`](.github/workflows/):
 
 1. **Build & Publish** — pushes Docker image to `ghcr.io/{owner}/{repo}:main` on every push to main
-2. **Render Video** — manual dispatch with a `composition_id` choice (HelloWorld | TransitionsDemo | CaptionsDemo) plus per-composition string inputs
-3. **Upload to Releases** — attaches the rendered MP4 to a tagged GitHub release
-4. **Test** — type-checks, runs the tests, builds the image and renders every composition on each pull request and push to main. Every Monday it does the same against the newest Remotion release and opens an issue if that fails. No API keys needed
+2. **Render Video** — manual dispatch with a `composition_id` choice (HelloWorld | TransitionsDemo | CaptionsDemo) plus per-composition string inputs. Attaches the MP4 to its own `video-<run>` release
+3. **Test** — type-checks, runs the tests, builds the image, renders every composition and checks each video's codec, size and duration on each pull request and push to main. The run's `demo-videos` artifact has the MP4s, so you can watch a change before merging it. A push to main also replaces the videos in the `demo` release. Every Monday it does the same against the newest Remotion release and opens an issue if that fails. No API keys needed
 
 [Dependabot](.github/dependabot.yml) opens weekly update pull requests for npm, the Dockerfile and GitHub Actions. All Remotion packages move together, because they must share one exact version. To upgrade by hand: `npx remotion upgrade --skip-skills`.
 

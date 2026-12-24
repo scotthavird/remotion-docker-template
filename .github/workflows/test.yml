@@ -70,9 +70,56 @@ jobs:
           chmod 777 output
           for id in HelloWorld TransitionsDemo CaptionsDemo; do
             docker run --rm -v "$PWD/output:/usr/src/app/out" -e COMPOSITION_ID="$id" remotion-docker-template:test
-            test -s "output/$id.mp4"
           done
           ls -l output
+      # Uploaded before the check, so a video that fails it can still be watched.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: demo-videos
+          path: output/*.mp4
+          if-no-files-found: error
+      - name: Check codec, size and duration of every video
+        run: >-
+          docker run --rm
+          -v "$PWD/output:/usr/src/app/out"
+          -v "$PWD/scripts/check-videos.mjs:/usr/src/app/check-videos.mjs:ro"
+          remotion-docker-template:test node check-videos.mjs
+
+  # Keeps one rolling release current. Pushes to main only: pull requests and the
+  # newest-Remotion run render code that isn't on main.
+  publish-demo:
+    needs: [ test, docker-render ]
+    if: >-
+      github.repository == 'scotthavird/remotion-docker-template' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: demo-videos
+          path: videos
+      - name: Update the demo release
+        run: |
+          version=$(jq -r .dependencies.remotion package.json)
+          title="Latest demo videos"
+          notes="Rendered by CI from $GITHUB_SHA with Remotion $version. Every push to main replaces these files.
+
+          Run: $RUN_URL"
+          if gh release view demo >/dev/null 2>&1; then
+            gh release upload demo videos/*.mp4 --clobber
+            gh api --silent -X PATCH "repos/$GH_REPO/git/refs/tags/demo" -f sha="$GITHUB_SHA" -F force=true
+            gh release edit demo --title "$title" --notes "$notes" --latest
+          else
+            gh release create demo videos/*.mp4 --target "$GITHUB_SHA" --title "$title" --notes "$notes" --latest
+          fi
 
   report:
     needs: [ test, docker-render ]
