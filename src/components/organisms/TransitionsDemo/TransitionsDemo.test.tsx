@@ -19,15 +19,19 @@ jest.mock('@remotion/transitions', () => ({
     {
       Sequence: ({ children }: any) =>
         React.createElement('div', { 'data-testid': 'ts-sequence' }, children),
-      Transition: () =>
-        React.createElement('div', { 'data-testid': 'ts-transition' }),
+      Transition: ({ presentation, motionBlur }: any) =>
+        React.createElement('div', {
+          'data-testid': 'ts-transition',
+          'data-presentation': presentation.name,
+          'data-motion-blur': motionBlur && JSON.stringify(motionBlur),
+        }),
     },
   ),
   linearTiming: jest.fn(() => ({})),
 }));
 
-jest.mock('@remotion/transitions/fade', () => ({ fade: jest.fn(() => ({})) }));
-jest.mock('@remotion/transitions/slide', () => ({ slide: jest.fn(() => ({})) }));
+jest.mock('@remotion/transitions/fade', () => ({ fade: jest.fn(() => ({ name: 'fade' })) }));
+jest.mock('@remotion/transitions/slide', () => ({ slide: jest.fn(() => ({ name: 'slide' })) }));
 
 describe('TransitionsDemo', () => {
   const defaultProps = {
@@ -55,5 +59,19 @@ describe('TransitionsDemo', () => {
   it('renders two transitions between the scenes', () => {
     const { getAllByTestId } = render(<TransitionsDemo {...defaultProps} />);
     expect(getAllByTestId('ts-transition')).toHaveLength(2);
+  });
+
+  it('blurs the slide transition but not the fade', () => {
+    const { getAllByTestId } = render(<TransitionsDemo {...defaultProps} />);
+    const [fadeTransition, slideTransition] = getAllByTestId('ts-transition');
+
+    expect(fadeTransition).toHaveAttribute('data-presentation', 'fade');
+    expect(fadeTransition).not.toHaveAttribute('data-motion-blur');
+
+    expect(slideTransition).toHaveAttribute('data-presentation', 'slide');
+    expect(slideTransition).toHaveAttribute(
+      'data-motion-blur',
+      JSON.stringify({ shutterAngle: 180, samples: 16 }),
+    );
   });
 });
