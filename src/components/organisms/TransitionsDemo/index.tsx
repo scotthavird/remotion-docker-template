@@ -47,6 +47,8 @@ export const TransitionsDemo: React.FC<TransitionsDemoProps> = ({
       <TransitionSeries.Transition
         presentation={slide({ direction: 'from-right' })}
         timing={linearTiming({ durationInFrames: TRANSITION_DURATION_IN_FRAMES })}
+        // Remove this prop to turn the blur off. More samples look smoother but render slower.
+        motionBlur={{ shutterAngle: 180, samples: 16 }}
       />
 
       <TransitionSeries.Sequence durationInFrames={SCENE_DURATION_IN_FRAMES}>

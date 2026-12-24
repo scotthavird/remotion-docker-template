@@ -16,7 +16,7 @@ Apply this skill whenever you are editing code in this repository. For deeper Re
 | ID | Resolution | Duration | Demonstrates |
 |---|---|---|---|
 | `HelloWorld` | 1920×1080 | 8s (240 frames) | Atomic design pattern, frame interpolation, three-section timeline |
-| `TransitionsDemo` | 1920×1080 | 9s (270 frames) | `@remotion/transitions` (`TransitionSeries` with fade and slide presets) |
+| `TransitionsDemo` | 1920×1080 | 9s (270 frames) | `@remotion/transitions` (`TransitionSeries` with fade and slide presets; `motionBlur` on the slide only) |
 | `CaptionsDemo` | 1080×1920 | 10s (300 frames) | `@remotion/captions` — `parseSrt` + `createTikTokStyleCaptions` flow |
 
 All compositions are registered in `src/index.tsx` with zod schemas for prop validation in Studio.
