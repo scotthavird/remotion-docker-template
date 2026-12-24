@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Welcome",
+    "startMs": 340,
+    "endMs": 620,
+    "timestampMs": 480,
+    "confidence": null
+  },
+  {
+    "text": " to",
+    "startMs": 620,
+    "endMs": 800,
+    "timestampMs": 710,
+    "confidence": null
+  },
+  {
+    "text": " my",
+    "startMs": 800,
+    "endMs": 1200,
+    "timestampMs": 1000,
+    "confidence": null
+  },
+  {
+    "text": " video.",
+    "startMs": 1200,
+    "endMs": 1860,
+    "timestampMs": 1530,
+    "confidence": null
+  }
+]

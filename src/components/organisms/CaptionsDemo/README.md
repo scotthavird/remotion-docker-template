@@ -1,6 +1,6 @@
 # CaptionsDemo
 
-Vertical (1080×1920) composition that fetches an SRT or WebVTT file from `public/`, parses it with `parseSrt()` or, for `.vtt` files, `parseVtt()`, groups tokens into TikTok-style pages with `createTikTokStyleCaptions()`, and renders each page through the `CaptionPage` molecule with per-word highlighting.
+Vertical (1080×1920) composition that fetches a caption file from `public/`, parses it by extension (`.json` as Remotion captions, `.vtt` with `parseVtt()`, anything else with `parseSrt()`), groups tokens into TikTok-style pages with `createTikTokStyleCaptions()`, and renders each page through the `CaptionPage` molecule with per-word highlighting.
 
 ## Specs
 
@@ -12,16 +12,18 @@ Vertical (1080×1920) composition that fetches an SRT or WebVTT file from `publi
 
 ```ts
 {
-  srtPath: string; // .srt or .vtt path inside public/, default "captions/sample.srt"
+  srtPath: string; // .srt, .vtt or .json path inside public/, default "captions/sample.srt"
 }
 ```
 
 ## Customizing the captions
 
-Drop your own file into `public/captions/` as `<your-file>.srt` or `<your-file>.vtt`, then either:
+Drop your own file into `public/captions/` as `<your-file>.srt`, `<your-file>.vtt` or `<your-file>.json`, then either:
 
 - Update the `defaultProps` for `CaptionsDemo` in `src/index.tsx`
 - Or pass `SRT_PATH=captions/your-file.srt` to `node render.mjs`
+
+The `.json` format is the `Caption[]` array that `npx remotion whisper transcribe` writes. See "Caption your own recording" in the [main README](../../../../README.md#caption-your-own-recording).
 
 ## Implementation notes
 

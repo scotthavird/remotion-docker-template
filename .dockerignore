@@ -1,4 +1,6 @@
 node_modules
+# Whisper models and other downloads (see "Caption your own recording" in README.md)
+**/.cache
 npm-debug.log
 .git
 .gitignore
