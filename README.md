@@ -153,7 +153,7 @@ For Cursor users, [`.cursor/rules/`](.cursor/rules/) carries five rule files (pr
 │   ├── index.css               — Tailwind v4 entrypoint
 │   └── index.tsx               — composition registrations
 ├── docker-compose.yml          — remotion-dev + remotion-render services
-├── Dockerfile                  — node:22-bookworm-slim + Chrome deps
+├── Dockerfile                  — node:26-bookworm-slim + Chrome deps
 ├── remotion.config.ts          — Studio webpack override (Tailwind)
 └── render.mjs                  — headless render entry, COMPOSITION_ID-aware
 ```
