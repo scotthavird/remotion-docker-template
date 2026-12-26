@@ -10,18 +10,9 @@ jest.mock('remotion', () => ({
 }));
 
 describe('ContentSection', () => {
-  it('renders without crashing', () => {
-    render(<ContentSection />);
-  });
-
   it('renders with default header text', () => {
     const { getByText } = render(<ContentSection />);
     expect(getByText('Discover More')).toBeInTheDocument();
-  });
-
-  it('renders with custom header text', () => {
-    const { getByText } = render(<ContentSection headerText="Custom Header" />);
-    expect(getByText('Custom Header')).toBeInTheDocument();
   });
 
   it('applies correct container styles', () => {

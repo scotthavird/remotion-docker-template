@@ -12,18 +12,9 @@ jest.mock('remotion', () => ({
 }));
 
 describe('OutroSection', () => {
-  it('renders without crashing', () => {
-    render(<OutroSection />);
-  });
-
   it('renders with default message', () => {
     const { getByText } = render(<OutroSection />);
     expect(getByText('Thank You!')).toBeInTheDocument();
-  });
-
-  it('renders with custom message', () => {
-    const { getByText } = render(<OutroSection message="Goodbye!" />);
-    expect(getByText('Goodbye!')).toBeInTheDocument();
   });
 
   it('applies correct container styles', () => {

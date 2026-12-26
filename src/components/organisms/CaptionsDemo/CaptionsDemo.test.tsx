@@ -59,10 +59,6 @@ beforeEach(() => {
 });
 
 describe('CaptionsDemo', () => {
-  it('renders without crashing while captions are loading', () => {
-    render(<CaptionsDemo srtPath="captions/sample.srt" />);
-  });
-
   it('fetches SRT, parses it, and renders a Sequence per page', async () => {
     const { findAllByTestId } = render(<CaptionsDemo srtPath="captions/sample.srt" />);
     const sequences = await findAllByTestId('sequence');
