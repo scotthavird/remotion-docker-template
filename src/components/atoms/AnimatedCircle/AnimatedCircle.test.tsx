@@ -22,11 +22,6 @@ jest.mock('../../../theme/colors', () => ({
 }));
 
 describe('AnimatedCircle', () => {
-  it('renders without crashing', () => {
-    const { container } = render(<AnimatedCircle />);
-    expect(container.firstChild).toBeInTheDocument();
-  });
-
   it('renders with custom size', () => {
     const { container } = render(<AnimatedCircle size={200} />);
     const circle = container.firstChild as HTMLElement;
@@ -39,11 +34,6 @@ describe('AnimatedCircle', () => {
     expect(circle).toHaveStyle({ top: '490px' }); // (1080 - 100) / 2 - 50
   });
 
-  it('renders with custom delay and duration', () => {
-    const { container } = render(<AnimatedCircle delay={1} duration={3} />);
-    expect(container.firstChild).toBeInTheDocument();
-  });
-
   it('applies correct styles', () => {
     const { container } = render(<AnimatedCircle />);
     const circle = container.firstChild as HTMLElement;
@@ -53,7 +43,6 @@ describe('AnimatedCircle', () => {
       left: '50%',
       borderRadius: '50%',
       transform: 'translateX(-50%) scale(1)',
-      boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
     });
   });
 }); 

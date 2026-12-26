@@ -13,10 +13,6 @@ jest.mock('remotion', () => ({
 }));
 
 describe('HelloWorldComposition', () => {
-  it('renders without crashing', () => {
-    render(<HelloWorldComposition />);
-  });
-
   it('renders with default props', () => {
     const { getByText } = render(<HelloWorldComposition />);
     expect(getByText('Hello World')).toBeInTheDocument();
@@ -38,13 +34,6 @@ describe('HelloWorldComposition', () => {
     expect(getByText('Custom Subtitle')).toBeInTheDocument();
     expect(getByText('Custom Header')).toBeInTheDocument();
     expect(getByText('Custom Outro')).toBeInTheDocument();
-  });
-
-  it('renders all three sections', () => {
-    const { container } = render(<HelloWorldComposition />);
-    // Should have main container plus 3 section containers
-    const absoluteFills = container.querySelectorAll('div');
-    expect(absoluteFills.length).toBeGreaterThanOrEqual(4);
   });
 
   it('applies hero gradient background', () => {

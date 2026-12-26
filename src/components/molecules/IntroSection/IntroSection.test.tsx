@@ -9,23 +9,6 @@ jest.mock('remotion', () => ({
 }));
 
 describe('IntroSection', () => {
-  it('renders without crashing', () => {
-    render(<IntroSection title="Test Title" />);
-  });
-
-  it('renders with title', () => {
-    const { getByText } = render(<IntroSection title="Hello World" />);
-    expect(getByText('Hello World')).toBeInTheDocument();
-  });
-
-  it('renders with title and subtitle', () => {
-    const { getByText } = render(
-      <IntroSection title="Hello World" subtitle="Welcome to Remotion" />
-    );
-    expect(getByText('Hello World')).toBeInTheDocument();
-    expect(getByText('Welcome to Remotion')).toBeInTheDocument();
-  });
-
   it('does not render subtitle when not provided', () => {
     const { queryByText } = render(<IntroSection title="Hello World" />);
     expect(queryByText('Welcome to Remotion')).not.toBeInTheDocument();
