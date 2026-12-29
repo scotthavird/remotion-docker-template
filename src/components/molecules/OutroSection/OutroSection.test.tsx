@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { colors } from '../../../theme/colors';
 import { OutroSection } from './index';
 
-// Mock Remotion hooks
 jest.mock('remotion', () => ({
   useCurrentFrame: () => 30,
   useVideoConfig: () => ({ fps: 30, width: 1920, height: 1080 }),

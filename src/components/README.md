@@ -41,7 +41,7 @@ src/components/atoms/ComponentName/
 - **Jest**: Test runner
 - **@testing-library/react**: React component testing
 - **@testing-library/jest-dom**: Custom matchers
-- **ts-jest**: TypeScript support
+- **@swc/jest**: Compiles TypeScript
 - **jest-environment-jsdom**: DOM environment
 
 ### Configuration

@@ -1,7 +1,6 @@
 import { render } from '@testing-library/react';
 import { ScrollingPage } from './index';
 
-// Mock the colors theme
 jest.mock('../../../theme/colors', () => ({
   colors: {
     background: {
@@ -36,6 +35,13 @@ describe('ScrollingPage', () => {
       position: 'absolute',
       overflow: 'hidden',
     });
+  });
+
+  it('scrolls without a CSS transition, which lags behind the frame', () => {
+    const { getByText } = render(<ScrollingPage />);
+    const scroller = getByText('Build videos programmatically').parentElement as HTMLElement;
+    expect(scroller.style.transform).toBe('translateY(0px)');
+    expect(scroller.style.transition).toBe('');
   });
 
   it('renders the content list', () => {

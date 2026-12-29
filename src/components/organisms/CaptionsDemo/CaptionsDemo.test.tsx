@@ -53,6 +53,7 @@ beforeEach(() => {
   cancelRender.mockClear();
   (global as any).fetch = jest.fn(() =>
     Promise.resolve({
+      ok: true,
       text: () => Promise.resolve(SAMPLE_SRT),
     }),
   );
@@ -64,6 +65,19 @@ describe('CaptionsDemo', () => {
     const sequences = await findAllByTestId('sequence');
     expect(sequences).toHaveLength(1);
     expect(continueRender).toHaveBeenCalled();
+  });
+
+  it('cancels render when the caption file is missing', async () => {
+    (global as any).fetch = jest.fn(() =>
+      Promise.resolve({ ok: false, status: 404, text: () => Promise.resolve('Not found') }),
+    );
+    render(<CaptionsDemo srtPath="captions/typo.srt" />);
+    await waitFor(() =>
+      expect(cancelRender).toHaveBeenCalledWith(
+        new Error('Could not load captions from captions/typo.srt: HTTP 404'),
+      ),
+    );
+    expect(continueRender).not.toHaveBeenCalled();
   });
 
   it('cancels render on fetch failure', async () => {

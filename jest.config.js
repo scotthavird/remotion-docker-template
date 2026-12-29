@@ -5,7 +5,6 @@ module.exports = {
     // jsdom picks React's browser build, which needs MessageChannel; use the Node one.
     '^react-dom/server$': 'react-dom/server.node',
     '^@/(.*)$': '<rootDir>/src/$1',
-    '^@/components/(.*)$': '<rootDir>/src/components/$1',
   },
   testMatch: [
     '<rootDir>/src/**/__tests__/**/*.{ts,tsx}',

@@ -124,7 +124,7 @@ Test the Docker image locally:
 ./scripts/build-and-push.sh v1.0.0
 
 # Test with custom parameters
-./scripts/test-local.sh "Custom Title" "Custom Subtitle" "Custom Header" "Custom Outro"
+./scripts/test-local.sh HelloWorld "Custom Title" "Custom Subtitle" "Custom Header" "Custom Outro"
 ```
 
 ## 📁 Video Output Storage

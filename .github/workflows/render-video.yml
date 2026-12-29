@@ -79,19 +79,30 @@ jobs:
       run: mkdir -p ./output
 
     - name: Run video render container
+      # Through env, so the shell never parses the text someone typed.
+      env:
+        COMPOSITION_ID: ${{ github.event.inputs.composition_id }}
+        TITLE: ${{ github.event.inputs.title }}
+        SUBTITLE: ${{ github.event.inputs.subtitle }}
+        CONTENT_HEADER: ${{ github.event.inputs.content_header }}
+        OUTRO_MESSAGE: ${{ github.event.inputs.outro_message }}
+        SCENE_ONE_TEXT: ${{ github.event.inputs.scene_one_text }}
+        SCENE_TWO_TEXT: ${{ github.event.inputs.scene_two_text }}
+        SCENE_THREE_TEXT: ${{ github.event.inputs.scene_three_text }}
+        SRT_PATH: ${{ github.event.inputs.srt_path }}
       run: |
         docker run --rm \
           -v $(pwd)/output:/usr/src/app/out \
           -v $(pwd)/public:/usr/src/app/public \
-          -e COMPOSITION_ID="${{ github.event.inputs.composition_id }}" \
-          -e TITLE="${{ github.event.inputs.title }}" \
-          -e SUBTITLE="${{ github.event.inputs.subtitle }}" \
-          -e CONTENT_HEADER="${{ github.event.inputs.content_header }}" \
-          -e OUTRO_MESSAGE="${{ github.event.inputs.outro_message }}" \
-          -e SCENE_ONE_TEXT="${{ github.event.inputs.scene_one_text }}" \
-          -e SCENE_TWO_TEXT="${{ github.event.inputs.scene_two_text }}" \
-          -e SCENE_THREE_TEXT="${{ github.event.inputs.scene_three_text }}" \
-          -e SRT_PATH="${{ github.event.inputs.srt_path }}" \
+          -e COMPOSITION_ID \
+          -e TITLE \
+          -e SUBTITLE \
+          -e CONTENT_HEADER \
+          -e OUTRO_MESSAGE \
+          -e SCENE_ONE_TEXT \
+          -e SCENE_TWO_TEXT \
+          -e SCENE_THREE_TEXT \
+          -e SRT_PATH \
           ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main
 
     - name: List output files
@@ -105,7 +116,6 @@ jobs:
         retention-days: 30
 
     - name: Create release with video
-      if: github.event_name == 'workflow_dispatch'
       uses: softprops/action-gh-release@v3
       with:
         # "Latest" stays on the demo release, which test.yml keeps current.
