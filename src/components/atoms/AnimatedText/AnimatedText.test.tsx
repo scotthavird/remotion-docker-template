@@ -1,7 +1,6 @@
 import { render } from '@testing-library/react';
 import { AnimatedText } from './index';
 
-// Mock the colors theme
 jest.mock('../../../theme/colors', () => ({
   colors: {
     text: {

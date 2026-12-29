@@ -33,7 +33,7 @@ import { OutroSection } from '@/components/molecules/OutroSection';
 
 This molecule combines:
 - **AnimatedText** (atom) - For the message text with spring animations
-- **AnimatedCircle** (atom) - For the decorative circle in the center
+- **AnimatedCircle** (atom) - For the decorative circle at the bottom
 
 ## Styling
 
@@ -41,7 +41,7 @@ The component features:
 - Centered flexbox layout
 - Primary gradient background
 - Large message font (72px) with inverse text color
-- Medium-sized decorative circle (80px) positioned in center
+- Medium-sized decorative circle (80px) positioned at the bottom
 - Full container dimensions with relative positioning
 
 ## Background

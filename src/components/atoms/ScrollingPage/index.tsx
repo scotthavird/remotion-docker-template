@@ -64,7 +64,6 @@ export const ScrollingPage: React.FC<ScrollingPageProps> = ({
       <div
         style={{
           transform: `translateY(${scrollY}px)`,
-          transition: 'transform 0.1s ease-out',
         }}
       >
         {content.map((text, index) => (

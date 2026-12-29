@@ -1,7 +1,6 @@
 import { render } from '@testing-library/react';
 import { ContentSection } from './index';
 
-// Mock Remotion hooks
 jest.mock('remotion', () => ({
   useCurrentFrame: () => 30,
   useVideoConfig: () => ({ fps: 30, width: 1920, height: 1080 }),

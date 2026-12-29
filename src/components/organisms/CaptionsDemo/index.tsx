@@ -28,6 +28,9 @@ export const CaptionsDemo: React.FC<CaptionsDemoProps> = ({
   const fetchCaptions = useCallback(async () => {
     try {
       const response = await fetch(staticFile(srtPath));
+      if (!response.ok) {
+        throw new Error(`Could not load captions from ${srtPath}: HTTP ${response.status}`);
+      }
       const text = await response.text();
       setCaptions(parseCaptions(srtPath, text));
       continueRender(handle);

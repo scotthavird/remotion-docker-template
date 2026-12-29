@@ -32,13 +32,6 @@ npx remotion lambda functions deploy
 echo "==> Deploying site '$SITE_NAME'"
 npx remotion lambda sites create src/index.tsx --site-name="$SITE_NAME"
 
-SERVE_URL="$(npx remotion lambda sites ls --quiet | grep -E "$SITE_NAME" | awk '{print $NF}' | head -n 1)"
-
-if [[ -z "$SERVE_URL" ]]; then
-  echo "Could not determine serve URL after upload. Run 'npx remotion lambda sites ls' to inspect."
-  exit 1
-fi
-
-echo "==> Serve URL: $SERVE_URL"
+# `lambda render` takes a site name as well as a serve URL.
 echo "==> Rendering composition '$COMPOSITION_ID' on Lambda"
-npx remotion lambda render "$SERVE_URL" "$COMPOSITION_ID"
+npx remotion lambda render "$SITE_NAME" "$COMPOSITION_ID"

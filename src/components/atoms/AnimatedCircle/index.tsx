@@ -46,7 +46,7 @@ export const AnimatedCircle: React.FC<AnimatedCircleProps> = ({
         top: positionY,
         width: size,
         height: size,
-        background: colors.gradients.secondary,
+        background: color,
         borderRadius: '50%',
         transform: `translateX(-50%) scale(${scale})`,
         opacity,

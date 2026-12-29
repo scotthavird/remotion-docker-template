@@ -34,7 +34,7 @@ export const OutroSection: React.FC<OutroSectionProps> = ({
         duration={1.5}
         size={80}
         color={colors.secondary[500]}
-        position="center"
+        position="bottom"
       />
     </div>
   );

@@ -1,6 +1,3 @@
-// Consistent color palette for the Remotion template
-// Based on a modern, professional color scheme
-
 export const colors = {
   // Primary colors - Deep blues and teals
   primary: {
@@ -49,7 +46,6 @@ export const colors = {
   warning: '#faad14',
   error: '#ff4d4f',
   
-  // Text colors
   text: {
     primary: '#262626',
     secondary: '#595959',
@@ -57,7 +53,6 @@ export const colors = {
     inverse: '#ffffff',
   },
   
-  // Background colors
   background: {
     primary: '#ffffff',
     secondary: '#fafafa',
@@ -65,7 +60,6 @@ export const colors = {
     inverse: '#141414',
   },
   
-  // Gradients
   gradients: {
     primary: 'linear-gradient(135deg, #1890ff 0%, #096dd9 100%)',
     secondary: 'linear-gradient(135deg, #fa8c16 0%, #d46b08 100%)',
@@ -73,9 +67,3 @@ export const colors = {
     hero: 'linear-gradient(135deg, #1890ff 0%, #fa8c16 50%, #096dd9 100%)',
   },
 } as const;
-
-// Utility function to get colors with opacity
-export const withOpacity = (color: string, opacity: number): string => {
-  const hex = Math.round(opacity * 255).toString(16);
-  return `${color}${hex.length === 1 ? '0' + hex : hex}`;
-}; 

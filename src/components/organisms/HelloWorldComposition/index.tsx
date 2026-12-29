@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, interpolate, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
 import { colors } from '../../../theme/colors';
 import { ContentSection } from '../../molecules/ContentSection';
 import { IntroSection } from '../../molecules/IntroSection';
@@ -19,8 +19,10 @@ export const HelloWorldComposition: React.FC<HelloWorldCompositionProps> = ({
   const introEnd = 2.5; // 0-2.5 seconds
   const contentEnd = 5.5; // 2.5-5.5 seconds  
   const outroEnd = 8; // 5.5-8 seconds
+  const overlap = 0.3; // Each section starts fading in this long before the previous one ends
+  const contentStart = introEnd - overlap;
+  const outroStart = contentEnd - overlap;
   
-  // Calculate opacity for each section
   const introOpacity = interpolate(
     frame,
     [0, introEnd * fps - 20, introEnd * fps],
@@ -33,7 +35,7 @@ export const HelloWorldComposition: React.FC<HelloWorldCompositionProps> = ({
   
   const contentOpacity = interpolate(
     frame,
-    [(introEnd - 0.3) * fps, introEnd * fps, contentEnd * fps - 20, contentEnd * fps],
+    [contentStart * fps, introEnd * fps, contentEnd * fps - 20, contentEnd * fps],
     [0, 1, 1, 0],
     {
       extrapolateLeft: 'clamp',
@@ -43,7 +45,7 @@ export const HelloWorldComposition: React.FC<HelloWorldCompositionProps> = ({
   
   const outroOpacity = interpolate(
     frame,
-    [(contentEnd - 0.3) * fps, contentEnd * fps, outroEnd * fps],
+    [outroStart * fps, contentEnd * fps, outroEnd * fps],
     [0, 1, 1],
     {
       extrapolateLeft: 'clamp',
@@ -57,7 +59,6 @@ export const HelloWorldComposition: React.FC<HelloWorldCompositionProps> = ({
         background: colors.gradients.hero,
       }}
     >
-      {/* Intro Section */}
       <AbsoluteFill style={{ opacity: introOpacity }}>
         <IntroSection
           title={title}
@@ -68,24 +69,22 @@ export const HelloWorldComposition: React.FC<HelloWorldCompositionProps> = ({
         />
       </AbsoluteFill>
       
-      {/* Content Section */}
-      <AbsoluteFill style={{ opacity: contentOpacity }}>
+      {/* Sequence restarts the frame count, so the delays below count from the section's start. */}
+      <Sequence from={Math.round(contentStart * fps)} style={{ opacity: contentOpacity }}>
         <ContentSection
-          delay={0} // Relative to when this section becomes visible
-          duration={5.5}
+          duration={contentEnd - contentStart}
           headerText={contentHeader}
           headerDelay={0.2}
         />
-      </AbsoluteFill>
+      </Sequence>
       
-      {/* Outro Section */}
-      <AbsoluteFill style={{ opacity: outroOpacity }}>
+      <Sequence from={Math.round(outroStart * fps)} style={{ opacity: outroOpacity }}>
         <OutroSection
           message={outroMessage}
-          delay={0.3} // Relative to when this section becomes visible
+          delay={0.3}
           circleDelay={0.6}
         />
-      </AbsoluteFill>
+      </Sequence>
     </AbsoluteFill>
   );
 }; 

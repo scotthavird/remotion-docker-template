@@ -12,7 +12,7 @@ updates:
       react:
         patterns: [ "react", "react-dom", "@types/react", "@types/react-dom", "@testing-library/react" ]
       jest:
-        patterns: [ "jest", "jest-environment-jsdom", "ts-jest", "@types/jest" ]
+        patterns: [ "jest", "jest-environment-jsdom", "@types/jest" ]
 
   - package-ecosystem: docker
     directory: /
